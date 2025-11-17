@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Custom aspect ratio for slides */
+  --aspect-ratio-slide: 16 / 9;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Code block styling for presentations */
+pre {
+  @apply rounded-lg overflow-x-auto my-6;
+  background-color: #1e1e1e !important;
+  padding: 1.5rem !important;
+}
+
+pre code {
+  @apply text-sm font-mono;
+  background-color: transparent !important;
+}
+
+code {
+  @apply px-1.5 py-0.5 rounded bg-gray-100 text-sm font-mono;
+}
+
+pre code {
+  @apply px-0 py-0 bg-transparent;
+}
+
+/* Highlighted lines in code blocks */
+.highlighted {
+  @apply bg-gray-700/50 border-l-4 border-blue-500 block -mx-6 px-6;
+}
+
+.highlighted-chars {
+  @apply bg-blue-500/20 rounded px-1;
+}
+
+/* Slide Content Typography */
+.slide-content {
+  color: #1a1a1a; /* Dark text for readability */
+  line-height: 1.6;
+}
+
+/* Headings - Clear hierarchy */
+.slide-content h1 {
+  font-size: 3rem; /* 48px */
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+  margin-top: 0;
+  color: #0a0a0a;
+}
+
+.slide-content h2 {
+  font-size: 2.25rem; /* 36px */
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 1.25rem;
+  margin-top: 2rem;
+  color: #171717;
+}
+
+.slide-content h3 {
+  font-size: 1.875rem; /* 30px */
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 1rem;
+  margin-top: 1.75rem;
+  color: #262626;
+}
+
+/* Paragraphs */
+.slide-content p {
+  font-size: 1.25rem; /* 20px */
+  margin-bottom: 1.25rem;
+  color: #404040;
+}
+
+/* Lists */
+.slide-content ul,
+.slide-content ol {
+  font-size: 1.25rem; /* 20px */
+  margin-bottom: 1.5rem;
+  padding-left: 2rem;
+  color: #404040;
+}
+
+.slide-content li {
+  margin-bottom: 0.75rem;
+  line-height: 1.6;
+}
+
+.slide-content ul {
+  list-style-type: disc;
+}
+
+.slide-content ol {
+  list-style-type: decimal;
+}
+
+.slide-content ul ul,
+.slide-content ol ul {
+  list-style-type: circle;
+  margin-top: 0.5rem;
+}
+
+/* Emphasis */
+.slide-content strong {
+  font-weight: 700;
+  color: #0a0a0a;
+}
+
+.slide-content em {
+  font-style: italic;
+}
+
+/* Inline code */
+.slide-content code:not(pre code) {
+  background-color: #f3f4f6;
+  color: #dc2626;
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.25rem;
+  font-size: 0.875em;
+  font-family: 'Courier New', monospace;
+}
+
+/* Horizontal rules */
+.slide-content hr {
+  border: 0;
+  border-top: 2px solid #e5e7eb;
+  margin: 2rem 0;
+}
+
+/* Links */
+.slide-content a {
+  color: #2563eb;
+  text-decoration: underline;
+  transition: color 0.2s;
+}
+
+.slide-content a:hover {
+  color: #1d4ed8;
+}
+
+/* Blockquotes */
+.slide-content blockquote {
+  border-left: 4px solid #3b82f6;
+  padding-left: 1.5rem;
+  margin: 1.5rem 0;
+  font-style: italic;
+  color: #525252;
+}

@@ -1,0 +1,37 @@
+# Test Slide
+
+This is a test MDX slide to verify that markdown rendering and syntax highlighting are working correctly.
+
+## Features to Test
+
+- **Markdown formatting** works
+- Lists render properly
+- Code blocks have syntax highlighting
+
+## Code Example
+
+```javascript
+function greet(name) {
+  console.log(`Hello, ${name}!`);
+  return `Welcome to the presentation`;
+}
+
+greet('World');
+```
+
+## TypeScript Example
+
+```typescript
+interface Slide {
+  slug: string;
+  title: string;
+  order: number;
+}
+
+const slides: Slide[] = [
+  { slug: '01-intro', title: 'Introduction', order: 1 },
+  { slug: '02-demo', title: 'Demo', order: 2 },
+];
+```
+
+Great! If you can see syntax highlighting on the code blocks, MDX is working correctly.
