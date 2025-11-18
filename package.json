@@ -3,8 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "prepare-slides": "node scripts/prepare-slides.mjs",
+    "dev": "npm run prepare-slides && next dev",
+    "build": "npm run prepare-slides && next build",
     "start": "next start",
     "lint": "eslint"
   },
@@ -15,22 +16,26 @@
     "@types/mdx": "^2.0.13",
     "@types/react-syntax-highlighter": "^15.5.13",
     "clsx": "^2.1.1",
+    "gray-matter": "^4.0.3",
     "next": "16.0.3",
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "react-hotkeys-hook": "^5.2.1",
     "react-syntax-highlighter": "^16.1.0",
     "rehype-pretty-code": "^0.14.1",
+    "remark-frontmatter": "^5.0.0",
     "shiki": "^3.15.0",
     "tailwind-merge": "^3.4.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.56.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.0.3",
+    "playwright": "^1.56.1",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

@@ -1,12 +1,35 @@
+import fs from 'fs'
+import path from 'path'
+import matter from 'gray-matter'
 import type { SlideMetadata, SlideNavigation } from '@/types/slides'
 
-export const slides = [
-  { slug: '01-intro', title: 'Introduction', order: 1 },
-  { slug: '02-example', title: 'Example Slide', order: 2 },
-  { slug: '03-demo', title: 'Demo Slide', order: 3 },
-] as const satisfies readonly SlideMetadata[]
+const slidesDirectory = path.join(process.cwd(), 'slides')
 
-export type SlideSlug = (typeof slides)[number]['slug']
+export function getAllSlides(): SlideMetadata[] {
+  // Get all .mdx files from slides directory
+  const fileNames = fs.readdirSync(slidesDirectory)
+  const mdxFiles = fileNames.filter((fileName) => fileName.endsWith('.mdx'))
+
+  const slides = mdxFiles.map((fileName) => {
+    const slug = fileName.replace(/\.mdx$/, '')
+    const fullPath = path.join(slidesDirectory, fileName)
+    const fileContents = fs.readFileSync(fullPath, 'utf8')
+    const { data } = matter(fileContents)
+
+    return {
+      slug,
+      title: data.title || slug,
+      order: data.order || 999,
+    } as SlideMetadata
+  })
+
+  // Sort slides by order
+  return slides.sort((a, b) => a.order - b.order)
+}
+
+export const slides = getAllSlides()
+
+export type SlideSlug = string
 
 export function getSlideNavigation(currentSlug: string): SlideNavigation | null {
   const currentIndex = slides.findIndex((s) => s.slug === currentSlug)

@@ -172,3 +172,51 @@ pre code {
   font-style: italic;
   color: #525252;
 }
+
+/* Fullscreen Mode - Enhanced Typography */
+.slide-content-fullscreen h1 {
+  font-size: 3.75rem; /* 60px - 25% larger */
+  margin-bottom: 1.5rem;
+  line-height: 1.15;
+}
+
+.slide-content-fullscreen h2 {
+  font-size: 2.75rem; /* 44px - 22% larger */
+  margin-bottom: 1.25rem;
+  margin-top: 2rem;
+  line-height: 1.25;
+}
+
+.slide-content-fullscreen h3 {
+  font-size: 2.125rem; /* 34px - 13% larger */
+  margin-bottom: 1rem;
+  margin-top: 1.5rem;
+  line-height: 1.35;
+}
+
+.slide-content-fullscreen p {
+  font-size: 1.5rem; /* 24px - 20% larger */
+  margin-bottom: 1.25rem;
+  line-height: 1.65;
+}
+
+.slide-content-fullscreen ul,
+.slide-content-fullscreen ol {
+  font-size: 1.5rem; /* 24px - 20% larger */
+  margin-bottom: 1.5rem;
+  padding-left: 2.25rem;
+}
+
+.slide-content-fullscreen li {
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+.slide-content-fullscreen strong {
+  font-weight: 700;
+}
+
+.slide-content-fullscreen code:not(pre code) {
+  font-size: 0.85em;
+  padding: 0.25rem 0.4rem;
+}

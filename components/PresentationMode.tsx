@@ -10,14 +10,14 @@ export function PresentationMode() {
   useHotkeys('f11, f', (e) => {
     e.preventDefault()
     toggleFullscreen()
-  })
+  }, [toggleFullscreen])
 
   // Escape exits fullscreen
   useHotkeys('escape', () => {
     if (isFullscreen && document.fullscreenElement) {
       document.exitFullscreen()
     }
-  })
+  }, [isFullscreen])
 
   return (
     <button

@@ -16,6 +16,7 @@
 # next.js
 /.next/
 /out/
+/slides-clean/
 
 # production
 /build

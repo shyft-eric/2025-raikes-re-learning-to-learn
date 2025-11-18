@@ -6,6 +6,9 @@ export function useFullscreen() {
   const [isFullscreen, setIsFullscreen] = useState(false)
 
   useEffect(() => {
+    // Check initial fullscreen state on mount
+    setIsFullscreen(document.fullscreenElement !== null)
+
     const handleFullscreenChange = () => {
       setIsFullscreen(document.fullscreenElement !== null)
     }

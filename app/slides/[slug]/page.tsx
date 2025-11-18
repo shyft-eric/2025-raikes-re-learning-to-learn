@@ -1,4 +1,7 @@
 import { notFound } from 'next/navigation'
+import fs from 'fs'
+import path from 'path'
+import matter from 'gray-matter'
 import { SlideViewer } from '@/components/SlideViewer'
 import { SlideNavigation } from '@/components/SlideNavigation'
 import { PresentationMode } from '@/components/PresentationMode'
@@ -20,10 +23,27 @@ export default async function SlidePage({ params }: SlideProps) {
     notFound()
   }
 
-  // Dynamic import of MDX file
+  // Read frontmatter from MDX file
+  let slideImage: string | undefined
+  try {
+    const slidesDirectory = path.join(process.cwd(), 'slides')
+    const fullPath = path.join(slidesDirectory, `${slug}.mdx`)
+    const fileContents = fs.readFileSync(fullPath, 'utf8')
+    const { data } = matter(fileContents)
+
+    // If image is specified in frontmatter, prefix with /images/
+    if (data.image) {
+      slideImage = `/images/${data.image}`
+    }
+  } catch (error) {
+    console.error(`Failed to read frontmatter for slide: ${slug}`, error)
+  }
+
+  // Dynamic import of MDX file (from cleaned directory)
   let SlideContent
   try {
-    SlideContent = (await import(`@/slides/${slug}.mdx`)).default
+    const module = await import(`@/slides-clean/${slug}.mdx`)
+    SlideContent = module.default
   } catch (error) {
     console.error(`Failed to load slide: ${slug}`, error)
     notFound()
@@ -32,7 +52,7 @@ export default async function SlidePage({ params }: SlideProps) {
   return (
     <>
       <PresentationMode />
-      <SlideViewer>
+      <SlideViewer imageSrc={slideImage}>
         <SlideContent />
       </SlideViewer>
       <SlideNavigation
