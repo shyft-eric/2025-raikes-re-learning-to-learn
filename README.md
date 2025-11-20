@@ -161,6 +161,11 @@ All slides are pre-rendered at build time using `generateStaticParams` for:
 - High contrast code blocks
 - Focus indicators visible
 
+## Resources
+ 
+- YT Video [Advanced Context Engineering for Agents](https://www.youtube.com/watch?v=IS_y40zY-hc)
+- YT Video [Stop Wasting Tokens: The Art of Context Engineering](https://www.youtube.com/watch?v=zMM5zqesL1g&t=478s)
+- Article [The defense against slop and brainrot](https://pauljun.substack.com/p/anti-slop-and-anti-brainrot)
 ## Learn More
 
 - [Next.js Documentation](https://nextjs.org/docs)
